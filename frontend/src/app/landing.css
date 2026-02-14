@@ -1,0 +1,160 @@
+/* Landing Page Specific Styles */
+.landing-body {
+    background: #323641;
+    overflow: hidden;
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+}
+
+/* Envelopes Container (Now Buttons) */
+.portals-container {
+    display: flex;
+    gap: 5rem;
+    z-index: 10;
+}
+
+/* Rain Effect */
+#dollar-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- Vicinity Blur Title --- */
+.title-container {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    /* Outline the Hela Pe box */
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(2px);
+    /* Slight BG blur for legibility */
+}
+
+.hela-title {
+    font-size: 8rem;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    margin: 0;
+    position: relative;
+    cursor: default;
+    user-select: none;
+}
+
+/* The blurred version that sits on top */
+.hela-title-blur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: transparent;
+    /* Text itself is transparent, we use text-shadow or filter */
+    pointer-events: none;
+
+    /* We will use a mask to only show this layer near cursor */
+    /* The content must match exactly */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Using a pseudo-element for the actual blurred text content to ensure it aligns */
+.hela-title::before {
+    content: "Money";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: blur(10px);
+    opacity: 0;
+    /* Hidden by default, shown via mask logic in JS or simple CSS hover if static */
+    pointer-events: none;
+    transition: opacity 0.1s;
+}
+
+/* --- YouTube-style Bulging Buttons --- */
+.portal-btn {
+    position: relative;
+    width: 300px;
+    height: 120px;
+    background: #1f1f1f;
+    /* Dark bg */
+    border: 2px solid #3ea6ff;
+    /* Blue outline like YouTube accent */
+    border-radius: 18px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy transition */
+    text-decoration: none;
+    box-shadow: 0 4px 0 #2c7bb6;
+    /* Solid shadow for 3D effect */
+    z-index: 10;
+}
+
+.portal-btn h3 {
+    font-size: 2rem;
+    margin: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.portal-btn p {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin: 5px 0 0 0;
+}
+
+/* Hover: Bulge Up */
+.portal-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 0 #2c7bb6;
+    background: #2a2a2a;
+}
+
+/* Active: Press Down */
+.portal-btn:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 0 2px 0 #2c7bb6;
+}
+
+/* Expansion Animation class */
+.portal-btn.expanding {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(50);
+    z-index: 9999;
+    border-radius: 0;
+    border-color: transparent;
+    transition: transform 0.6s ease-in-out, border-radius 0.3s;
+    background: #3ea6ff;
+    /* Fill with accent color on expand */
+    box-shadow: none;
+}
+
+.portal-btn.expanding h3,
+.portal-btn.expanding p {
+    opacity: 0;
+    /* Hide text during huge expansion */
+}
